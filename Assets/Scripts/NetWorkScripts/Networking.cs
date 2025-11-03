@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Web;
+using csScripts;
 using JetBrains.Annotations;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -15,7 +16,11 @@ public class Networking : MonoBehaviour
     {
         Application.runInBackground = true;
 
-        if (_networking) Destroy(_networking);
+        if (_networking)
+        {
+            Destroy(_networking);
+            return;
+        }
         _networking = this;
     }
 
