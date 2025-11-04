@@ -7,6 +7,8 @@ public enum PoolObjectType
     Dummy,
     Coin,
     CoinParticle,
+    Apple,
+    AppleParticle,
 }
 
 public class ObjectPoolManager : SceneSingleMono<ObjectPoolManager>

@@ -1,27 +1,51 @@
-using System;
 using UnityEngine;
 
-public class SnakeBody : MonoBehaviour
+public class SnakeBody : MonoBehaviour,IPoolingObject
 {
     [SerializeField] private GameObject parent;
     [SerializeField] private Rigidbody2D rb;
-    [SerializeField] private float moveSpeed;
-    [SerializeField] private float maxDistance;
+    [SerializeField] private float moveSpeed = 5f;
+    [SerializeField] private float maxDistance = 1f;
+    [SerializeField] private float rotationSmooth = 10f;
 
     private void FixedUpdate()
     {
-        if (Vector3.Distance(transform.position, parent.transform.position) > maxDistance)
+        Vector2 direction = (parent.transform.position - transform.position);
+        float distance = direction.magnitude;
+
+        if (distance > 0.01f)
         {
-            rb.linearVelocity = gameObject.transform.right * moveSpeed;
+            Vector2 targetPosition = (Vector2)parent.transform.position - direction.normalized * maxDistance;
+            Vector2 newPos = Vector2.Lerp(transform.position, targetPosition, moveSpeed * Time.fixedDeltaTime);
+            rb.MovePosition(newPos);
         }
-        else
-        {
-            rb.linearVelocity = Vector2.zero;
-        }
+
+        RotateTowards(direction);
     }
 
-    private void Update()
+    private void RotateTowards(Vector2 dir)
     {
-        gameObject.transform.rotation = Quaternion.Euler(0,0,Mathf.Lerp(gameObject.transform.rotation.z, parent.transform.rotation.z,3*Time.deltaTime));
+        if (dir.sqrMagnitude < 0.001f) return;
+
+        float targetAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        float currentAngle = transform.eulerAngles.z;
+        float smoothedAngle = Mathf.LerpAngle(currentAngle, targetAngle, rotationSmooth * Time.fixedDeltaTime);
+
+        transform.rotation = Quaternion.Euler(0, 0, smoothedAngle);
+    }
+
+    public void SetParent(GameObject _parent)
+    {
+        parent = _parent;
+    }
+
+    public void OnBirth()
+    {
+        
+    }
+
+    public void OnDeathInit()
+    {
+        
     }
 }
