@@ -5,13 +5,15 @@ using UnityEngine;
 using NativeWebSocket;
 using System.Threading.Tasks;
 using csScripts;
+using Newtonsoft.Json; 
 
 namespace NetworkScripts
 {
     public class WebSocketClient : MonoBehaviour
     {
+        public event Action<Direction.Position> onMoveDirSend;
         private static WebSocket _websocket;
-        private const string ServerUrl = "ws://localhost/ws";
+        private const string ServerUrl = "ws://localhost:8080/ws";
 
         public bool IsConnected { get; private set; }
         public bool IsConnecting { get; private set; }
@@ -100,9 +102,25 @@ namespace NetworkScripts
 
         private void HandleMessage(string message)
         {
-            Debug.Log($"Received message: {message}");
-            var direction = JsonUtility.FromJson<Direction>(message);
-            Debug.Log(direction);
+            //Debug.Log($"Received message: {message}");
+            try
+            {
+                var direction = JsonConvert.DeserializeObject<Direction>(message);
+                if (direction != null)
+                {
+                    onMoveDirSend?.Invoke(direction.position);
+                    //Debug.Log(direction.position);
+                    //Debug.Log(direction.idlingTimeout);
+                }
+                else
+                {
+                    Debug.LogWarning("Failed to parse direction data");
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"JSON Parse Error: {e.Message}");
+            }
         }
 
         public async Task Message(string message)
