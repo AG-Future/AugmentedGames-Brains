@@ -128,6 +128,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03523791196662141bd1c5dd327b2998, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClassicCoin
+  particle: {fileID: 4434274793612546343, guid: 631679eef3e5f234d967dd1e1faf85a4, type: 3}
 --- !u!61 &2156974418150852506
 BoxCollider2D:
   m_ObjectHideFlags: 0

@@ -5,7 +5,8 @@ using UnityEngine.Serialization;
 public enum PoolObjectType
 {
     Dummy,
-    Coin
+    Coin,
+    CoinParticle,
 }
 
 public class ObjectPoolManager : SceneSingleMono<ObjectPoolManager>

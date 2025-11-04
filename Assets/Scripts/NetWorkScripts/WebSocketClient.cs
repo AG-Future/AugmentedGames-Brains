@@ -5,28 +5,35 @@ using UnityEngine;
 using NativeWebSocket;
 using System.Threading.Tasks;
 using csScripts;
-using Newtonsoft.Json; 
+using Newtonsoft.Json;
 
 namespace NetworkScripts
 {
     public class WebSocketClient : MonoBehaviour
     {
         public event Action<Direction.Position> onMoveDirSend;
-        private static WebSocket _websocket;
+        private WebSocket _websocket;
         private const string ServerUrl = "ws://localhost:8080/ws";
 
         public bool IsConnected { get; private set; }
         public bool IsConnecting { get; private set; }
 
+
+        private async void Start()
+        {
+           await Connect();
+        }
+
         public async void ConnectOn()
         {
             try
             {
-                if (_websocket == null) await Connect();
+                if (_websocket == null)
+                    await Connect();
             }
             catch (Exception e)
             {
-                Debug.LogError(e);
+                Debug.LogError($"[WebSocket] ConnectOn Error: {e.Message}");
             }
         }
 
@@ -34,12 +41,14 @@ namespace NetworkScripts
         {
             try
             {
-                if (pauseStatus) await DisconnectAsync();
-                else ConnectOn();
+                if (pauseStatus)
+                    await DisconnectAsync();
+                else
+                    ConnectOn();
             }
             catch (Exception e)
             {
-                Debug.LogError(e);
+                Debug.LogError($"[WebSocket] Pause Error: {e.Message}");
             }
         }
 
@@ -50,46 +59,66 @@ namespace NetworkScripts
             IsConnecting = true;
 
             var dictionary = new Dictionary<string, string>();
-            if (!authToken.Equals("")) dictionary.Add("Authorization", $"Bearer {authToken}");
+            if (!string.IsNullOrEmpty(authToken))
+                dictionary.Add("Authorization", $"Bearer {authToken}");
 
             _websocket = new WebSocket(ServerUrl, dictionary);
 
             _websocket.OnOpen += () =>
             {
-                Debug.Log("Connection open");
+                Debug.Log("[WebSocket] Connected");
                 IsConnected = true;
                 IsConnecting = false;
             };
 
             _websocket.OnError += e =>
             {
-                Debug.LogError($"Error: {e}");
+                Debug.LogError($"[WebSocket] Error: {e}");
                 IsConnected = false;
                 IsConnecting = false;
             };
 
             _websocket.OnClose += _ =>
             {
-                Debug.Log("Connection closed");
+                Debug.Log("[WebSocket] Closed");
                 IsConnected = false;
                 IsConnecting = false;
             };
 
             _websocket.OnMessage += bytes =>
             {
-                var message = Encoding.UTF8.GetString(bytes);
+                string message = Encoding.UTF8.GetString(bytes);
                 HandleMessage(message);
             };
 
-            await _websocket.Connect();
+            try
+            {
+                await _websocket.Connect();
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[WebSocket] Connect Failed: {e.Message}");
+                _websocket = null;
+                IsConnecting = false;
+            }
         }
 
         private async Task DisconnectAsync()
         {
             if (_websocket != null)
             {
-                await _websocket.Close();
-                _websocket = null;
+                try
+                {
+                    await _websocket.Close();
+                    _websocket = null;
+                    IsConnected = false;
+                    IsConnecting = false;
+                    Debug.Log("[WebSocket] Disconnected safely");
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError($"[WebSocket] Disconnect Error: {e.Message}");
+                }
             }
         }
 
@@ -102,34 +131,40 @@ namespace NetworkScripts
 
         private void HandleMessage(string message)
         {
-            //Debug.Log($"Received message: {message}");
             try
             {
                 var direction = JsonConvert.DeserializeObject<Direction>(message);
                 if (direction != null)
                 {
+//                    Debug.Log("[WebSocket] Received: " + message);
                     onMoveDirSend?.Invoke(direction.position);
-                    //Debug.Log(direction.position);
-                    //Debug.Log(direction.idlingTimeout);
                 }
                 else
                 {
-                    Debug.LogWarning("Failed to parse direction data");
+                    Debug.LogWarning("[WebSocket] Invalid data received");
                 }
             }
             catch (Exception e)
             {
-                Debug.LogError($"JSON Parse Error: {e.Message}");
+                Debug.LogError($"[WebSocket] JSON Parse Error: {e.Message}");
             }
         }
 
         public async Task Message(string message)
         {
-            Debug.Log($"Send: {message}");
-            if (_websocket.State == WebSocketState.Open)
+            if (_websocket != null && _websocket.State == WebSocketState.Open)
             {
                 await _websocket.SendText(message);
             }
+            else
+            {
+                Debug.LogWarning("[WebSocket] Tried to send message but socket is not open");
+            }
+        }
+
+        private async void OnDestroy()
+        {
+            await DisconnectAsync();
         }
     }
 }

@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6aa9e2cbc8283a469c85f770c960b7c, type: 3}
   m_Name: AGSanke
   m_EditorClassIdentifier: 
-  mapPrefab: {fileID: 0}
+  sceneName: AGSnake
   mapName: "AG\uC2A4\uB124\uC774\uD06C"
   mapSprite: {fileID: 21300000, guid: 60a592e188b954b4cabc983ed7c60c95, type: 3}

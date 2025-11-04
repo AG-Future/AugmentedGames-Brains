@@ -12,4 +12,9 @@ public class PlayerNetworkConnecter : MonoBehaviour
     {
         _websocket.onMoveDirSend += _playerMove.MoveByEnum;
     }
+
+    private void OnDestroy()
+    {
+        _websocket.onMoveDirSend -= _playerMove.MoveByEnum;
+    }
 }

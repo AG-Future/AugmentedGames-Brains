@@ -1,6 +1,7 @@
 
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class MapSelectUI : MonoBehaviour
@@ -26,6 +27,11 @@ public class MapSelectUI : MonoBehaviour
     {
         currentIndex = (currentIndex - 1 + mapArray.mapInfos.Count) % mapArray.mapInfos.Count;
         UpdateUI();
+    }
+
+    public void SelectMap()
+    {
+        SceneManager.LoadScene(mapArray.mapInfos[currentIndex].sceneName);
     }
 
     private void UpdateUI()

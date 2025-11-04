@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b6aa9e2cbc8283a469c85f770c960b7c, type: 3}
   m_Name: AGClassic
   m_EditorClassIdentifier: 
-  mapPrefab: {fileID: 0}
+  sceneName: AGClassic
   mapName: "AG\uD074\uB798\uC2DD"
   mapSprite: {fileID: 21300000, guid: 3ec55ede26e3f8c4881fc858fe2b1cee, type: 3}
