@@ -21,3 +21,13 @@ MonoBehaviour:
     spawnCount: 5
   - prefab: {fileID: 8890206720989151732, guid: 97c0670396b8bcd45a0f95c387da7067, type: 3}
     spawnCount: 10
+  - prefab: {fileID: 302969572921639310, guid: 8446a281b3fe0364b85452ddb801e778, type: 3}
+    spawnCount: 3
+  - prefab: {fileID: 302969572921639310, guid: d6bb8eea7ce1efe4f866eed844c3cf90, type: 3}
+    spawnCount: 6
+  - prefab: {fileID: 302969572921639310, guid: 97ad5e57dc2b7ab438e1df1812805553, type: 3}
+    spawnCount: 4
+  - prefab: {fileID: 302969572921639310, guid: 0d1f0c5d169be034f914aa802f85b0e4, type: 3}
+    spawnCount: 8
+  - prefab: {fileID: 302969572921639310, guid: 4bbeb95af628f8b4f9751f1d73a90307, type: 3}
+    spawnCount: 5

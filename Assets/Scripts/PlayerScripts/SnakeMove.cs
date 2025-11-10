@@ -1,5 +1,7 @@
+using System;
 using csScripts;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 public class SnakeMove : MonoBehaviour
@@ -83,5 +85,9 @@ public class SnakeMove : MonoBehaviour
         float newZ = Mathf.LerpAngle(currentZ, _targetRotation, Time.deltaTime *speed);
         transform.rotation = Quaternion.Euler(0, 0, newZ);
     }
-    
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Wall")) SceneManager.LoadScene("AGSnake");
+    }
 }

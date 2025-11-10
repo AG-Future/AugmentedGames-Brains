@@ -48,4 +48,9 @@ public class SnakeBody : MonoBehaviour,IPoolingObject
     {
         
     }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Wall") || other.CompareTag("Player")) tag = "Wall";
+    }
 }

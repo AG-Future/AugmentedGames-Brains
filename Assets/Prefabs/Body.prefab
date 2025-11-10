@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7372924502366143877}
   - component: {fileID: 2469139718373655945}
   - component: {fileID: 7894027779735822251}
+  - component: {fileID: 2298351717494563828}
   m_Layer: 0
   m_Name: Body
   m_TagString: Body
@@ -204,5 +205,18 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.6, y: 1.6}
+  m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &2298351717494563828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6899654104976948517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: baa8c5a210688b74c8adb9fbe77fdc77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectTypeDefiner
+  poolObjectType: 5
