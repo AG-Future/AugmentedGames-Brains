@@ -17,6 +17,12 @@ public class ClassicGenerator : SceneSingleMono<ClassicGenerator>
 
     private List<Vector3Int> _emptyTiles = new List<Vector3Int>();
 
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space)) SceneManager.LoadScene("Scenes/AGClassic");
+    }
+
     public void Initialize()
     {
         StageRandomizer();
@@ -78,7 +84,7 @@ public class ClassicGenerator : SceneSingleMono<ClassicGenerator>
             //Instantiate(spawnPrefab, worldPos, Quaternion.Euler(0,0,45));
             ObjectPoolManager.Instance.Get(spawnPrefab,worldPos, new Vector3(0,0,45));
         }
-        player.transform.position = _emptyTiles[count+1];
+        player.transform.position = _currentTilemap.CellToWorld(_emptyTiles[count + 1]) + _currentTilemap.cellSize / 2;
         
         _emptyTiles.RemoveRange(0, count+1);
     }

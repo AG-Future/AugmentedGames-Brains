@@ -14,5 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mapInfos:
   - {fileID: 11400000, guid: 71a0168b298c629469aeff6be6602389, type: 2}
-  - {fileID: 11400000, guid: 9c1be715e0a011c4c88c120080e22f7e, type: 2}
   - {fileID: 11400000, guid: c49343c0fac1ca74997ac154e34bb254, type: 2}

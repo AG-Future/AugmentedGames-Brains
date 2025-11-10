@@ -9,6 +9,7 @@ public enum PoolObjectType
     CoinParticle,
     Apple,
     AppleParticle,
+    SnakeBody,
 }
 
 public class ObjectPoolManager : SceneSingleMono<ObjectPoolManager>
