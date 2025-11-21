@@ -12,6 +12,7 @@ namespace NetworkScripts
     public class WebSocketClient : MonoBehaviour
     {
         public event Action<Direction.Position> onMoveDirSend;
+        public event Action onCheckTimeout;
         private WebSocket _websocket;
         private const string ServerUrl = "ws://localhost:8080/ws";
 
@@ -138,6 +139,8 @@ namespace NetworkScripts
                 {
 //                    Debug.Log("[WebSocket] Received: " + message);
                     onMoveDirSend?.Invoke(direction.position);
+                    onCheckTimeout?.Invoke();
+                    
                 }
                 else
                 {
